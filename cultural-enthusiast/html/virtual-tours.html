@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Tours - Cultural Enthusiast</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/virtual-tours.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-monument"></i> Cultural Enthusiast</h2>
+                <p>Explore World Heritage</p>
+            </div>
+            <ul class="sidebar-nav">
+                <li><a href="home.html" class="nav-link"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="heritage-sites.html" class="nav-link"><i class="fas fa-landmark"></i> Heritage Sites</a></li>
+                <li class="active"><a href="virtual-tours.html" class="nav-link"><i class="fas fa-vr-cardboard"></i> Virtual Tours</a></li>
+                <li><a href="tips.html" class="nav-link"><i class="fas fa-lightbulb"></i> Travel Tips</a></li>
+                <li><a href="chat.html" class="nav-link"><i class="fas fa-comments"></i> Community</a></li>
+                <li><a href="about.html" class="nav-link"><i class="fas fa-info-circle"></i> About</a></li>
+                <li><a href="profile.html" class="nav-link"><i class="fas fa-user"></i> Profile</a></li>
+            </ul>
+            <div class="sidebar-footer">
+                <button class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="content-header">
+                <h1>Virtual Reality Tours</h1>
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <span id="username">Welcome, Explorer!</span>
+                </div>
+            </header>
+
+            <!-- VR Experience Banner -->
+            <section class="vr-banner">
+                <div class="banner-content">
+                    <div class="banner-text">
+                        <h2>Step Into History with VR</h2>
+                        <p>Experience world heritage sites like never before with our immersive virtual reality tours. Explore ancient ruins, walk through historic monuments, and discover cultural treasures from anywhere in the world.</p>
+                        <div class="banner-features">
+                            <div class="feature">
+                                <i class="fas fa-vr-cardboard"></i>
+                                <span>360° Immersive Experience</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-walking"></i>
+                                <span>Interactive Exploration</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-headphones"></i>
+                                <span>Audio Guided Tours</span>
+                            </div>
+                        </div>
+                        <button class="btn-primary btn-large" onclick="showVRSetup()">
+                            <i class="fas fa-play"></i> Start Your VR Journey
+                        </button>
+                    </div>
+                    <div class="banner-visual">
+                        <div class="vr-headset">
+                            <i class="fas fa-vr-cardboard"></i>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VR Compatibility Check -->
+            <section class="compatibility-section">
+                <h2>VR Experience Setup</h2>
+                <div class="compatibility-grid">
+                    <div class="compatibility-card">
+                        <i class="fas fa-mobile-alt"></i>
+                        <h3>Smartphone VR</h3>
+                        <p>Use your smartphone with a VR headset for basic immersion</p>
+                        <div class="compatibility-status" id="mobileVRStatus">
+                            <i class="fas fa-question-circle"></i>
+                            <span>Check Compatibility</span>
+                        </div>
+                    </div>
+                    <div class="compatibility-card">
+                        <i class="fas fa-desktop"></i>
+                        <h3>Desktop VR</h3>
+                        <p>High-quality experience on your computer with WebXR support</p>
+                        <div class="compatibility-status" id="desktopVRStatus">
+                            <i class="fas fa-question-circle"></i>
+                            <span>Check Compatibility</span>
+                        </div>
+                    </div>
+                    <div class="compatibility-card">
+                        <i class="fas fa-vr-cardboard"></i>
+                        <h3>Dedicated VR</h3>
+                        <p>Full immersion with Oculus, HTC Vive, or similar headsets</p>
+                        <div class="compatibility-status" id="dedicatedVRStatus">
+                            <i class="fas fa-question-circle"></i>
+                            <span>Check Compatibility</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Featured Tours -->
+            <section class="featured-tours">
+                <div class="section-header">
+                    <h2>Featured Virtual Tours</h2>
+                    <div class="view-controls">
+                        <button class="view-btn active" data-view="grid" onclick="changeView('grid')">
+                            <i class="fas fa-th"></i> Grid
+                        </button>
+                        <button class="view-btn" data-view="carousel" onclick="changeView('carousel')">
+                            <i class="fas fa-images"></i> Carousel
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tours Grid View -->
+                <div class="tours-grid" id="toursGrid">
+                    <!-- Tours will be populated by JavaScript -->
+                </div>
+
+                <!-- Tours Carousel View -->
+                <div class="tours-carousel" id="toursCarousel" style="display: none;">
+                    <div class="carousel-container">
+                        <div class="carousel-track" id="carouselTrack">
+                            <!-- Carousel items will be populated by JavaScript -->
+                        </div>
+                    </div>
+                    <button class="carousel-btn prev" onclick="moveCarousel(-1)">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="carousel-btn next" onclick="moveCarousel(1)">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                    <div class="carousel-dots" id="carouselDots">
+                        <!-- Dots will be populated by JavaScript -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tour Categories -->
+            <section class="categories-section">
+                <h2>Explore by Category</h2>
+                <div class="categories-grid">
+                    <div class="category-card" data-category="ancient">
+                        <div class="category-icon">
+                            <i class="fas fa-monument"></i>
+                        </div>
+                        <h3>Ancient Civilizations</h3>
+                        <p>Explore ruins and artifacts from ancient cultures</p>
+                        <span class="tour-count">15 tours</span>
+                    </div>
+                    <div class="category-card" data-category="medieval">
+                        <div class="category-icon">
+                            <i class="fas fa-fort-awesome"></i>
+                        </div>
+                        <h3>Medieval Architecture</h3>
+                        <p>Castles, cathedrals, and medieval settlements</p>
+                        <span class="tour-count">12 tours</span>
+                    </div>
+                    <div class="category-card" data-category="unesco">
+                        <div class="category-icon">
+                            <i class="fas fa-award"></i>
+                        </div>
+                        <h3>UNESCO Sites</h3>
+                        <p>World Heritage recognized locations</p>
+                        <span class="tour-count">28 tours</span>
+                    </div>
+                    <div class="category-card" data-category="religious">
+                        <div class="category-icon">
+                            <i class="fas fa-place-of-worship"></i>
+                        </div>
+                        <h3>Religious Sites</h3>
+                        <p>Temples, churches, mosques, and sacred places</p>
+                        <span class="tour-count">18 tours</span>
+                    </div>
+                    <div class="category-card" data-category="natural">
+                        <div class="category-icon">
+                            <i class="fas fa-mountain"></i>
+                        </div>
+                        <h3>Natural Wonders</h3>
+                        <p>Geological formations and natural heritage</p>
+                        <span class="tour-count">9 tours</span>
+                    </div>
+                    <div class="category-card" data-category="modern">
+                        <div class="category-icon">
+                            <i class="fas fa-landmark"></i>
+                        </div>
+                        <h3>Modern Heritage</h3>
+                        <p>20th century architecture and landmarks</p>
+                        <span class="tour-count">7 tours</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Interactive Experience -->
+            <section class="interactive-section">
+                <div class="interactive-content">
+                    <div class="interactive-text">
+                        <h2>Interactive Learning Experience</h2>
+                        <p>Our virtual tours go beyond simple 360° photos. Experience interactive elements, educational content, and guided narratives that bring heritage sites to life.</p>
+                        
+                        <div class="experience-features">
+                            <div class="exp-feature">
+                                <i class="fas fa-info-circle"></i>
+                                <div>
+                                    <h4>Educational Content</h4>
+                                    <p>Learn about history, architecture, and cultural significance through interactive information points.</p>
+                                </div>
+                            </div>
+                            <div class="exp-feature">
+                                <i class="fas fa-volume-up"></i>
+                                <div>
+                                    <h4>Audio Narration</h4>
+                                    <p>Professional guides provide context and stories throughout your virtual journey.</p>
+                                </div>
+                            </div>
+                            <div class="exp-feature">
+                                <i class="fas fa-expand-arrows-alt"></i>
+                                <div>
+                                    <h4>Free Movement</h4>
+                                    <p>Navigate freely through sites with intuitive controls and multiple viewing angles.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="interactive-demo">
+                        <div class="demo-viewer" id="demoViewer">
+                            <div class="demo-placeholder">
+                                <i class="fas fa-vr-cardboard"></i>
+                                <p>Interactive Demo Viewer</p>
+                                <button class="btn-primary" onclick="startDemo()">Launch Demo</button>
+                            </div>
+                        </div>
+                        <div class="demo-controls">
+                            <button class="control-btn" onclick="demoControl('zoomIn')">
+                                <i class="fas fa-search-plus"></i>
+                            </button>
+                            <button class="control-btn" onclick="demoControl('zoomOut')">
+                                <i class="fas fa-search-minus"></i>
+                            </button>
+                            <button class="control-btn" onclick="demoControl('rotate')">
+                                <i class="fas fa-sync-alt"></i>
+                            </button>
+                            <button class="control-btn" onclick="demoControl('info')">
+                                <i class="fas fa-info"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Upcoming Tours -->
+            <section class="upcoming-tours">
+                <h2>Coming Soon</h2>
+                <div class="upcoming-grid">
+                    <div class="upcoming-card">
+                        <div class="upcoming-badge">Coming Soon</div>
+                        <div class="upcoming-image">
+                            <img src="https://images.unsplash.com/photo-1585504238212-67b67ef35c38?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Angkor Wat">
+                        </div>
+                        <div class="upcoming-info">
+                            <h3>Angkor Wat Sunrise Experience</h3>
+                            <p>Witness the magical sunrise over Cambodia's ancient temple complex</p>
+                            <div class="upcoming-meta">
+                                <span><i class="fas fa-clock"></i> Estimated: March 2024</span>
+                                <span><i class="fas fa-vr-cardboard"></i> Full VR Support</span>
+                            </div>
+                            <button class="btn-secondary" onclick="notifyMe('Angkor Wat')">
+                                <i class="fas fa-bell"></i> Notify Me
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="upcoming-card">
+                        <div class="upcoming-badge">In Development</div>
+                        <div class="upcoming-image">
+                            <img src="https://images.unsplash.com/photo-1552832230-c0197dd311b5?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Roman Colosseum">
+                        </div>
+                        <div class="upcoming-info">
+                            <h3>Ancient Rome Reconstructed</h3>
+                            <p>Explore the Roman Colosseum as it appeared in ancient times</p>
+                            <div class="upcoming-meta">
+                                <span><i class="fas fa-clock"></i> Estimated: June 2024</span>
+                                <span><i class="fas fa-history"></i> Historical Reconstruction</span>
+                            </div>
+                            <button class="btn-secondary" onclick="notifyMe('Ancient Rome')">
+                                <i class="fas fa-bell"></i> Notify Me
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VR Equipment Guide -->
+            <section class="equipment-guide">
+                <h2>VR Equipment Guide</h2>
+                <div class="guide-tabs">
+                    <button class="guide-tab active" data-tab="beginner" onclick="switchGuideTab('beginner')">
+                        <i class="fas fa-user"></i> Beginner
+                    </button>
+                    <button class="guide-tab" data-tab="intermediate" onclick="switchGuideTab('intermediate')">
+                        <i class="fas fa-user-graduate"></i> Intermediate
+                    </button>
+                    <button class="guide-tab" data-tab="advanced" onclick="switchGuideTab('advanced')">
+                        <i class="fas fa-user-tie"></i> Advanced
+                    </button>
+                </div>
+
+                <div class="guide-content active" id="beginner-guide">
+                    <h3>Getting Started with VR</h3>
+                    <div class="guide-grid">
+                        <div class="guide-item">
+                            <i class="fas fa-mobile-alt"></i>
+                            <h4>Smartphone + Cardboard</h4>
+                            <p>Most accessible option. Use your smartphone with an inexpensive VR headset like Google Cardboard.</p>
+                            <ul>
+                                <li>Cost: $10-$30</li>
+                                <li>Requirements: Smartphone</li>
+                                <li>Best for: Casual exploration</li>
+                            </ul>
+                        </div>
+                        <div class="guide-item">
+                            <i class="fas fa-headset"></i>
+                            <h4>Standalone VR Headsets</h4>
+                            <p>All-in-one devices like Oculus Quest 2 provide excellent quality without needing a powerful computer.</p>
+                            <ul>
+                                <li>Cost: $300-$500</li>
+                                <li>Requirements: None (standalone)</li>
+                                <li>Best for: Regular VR users</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="guide-content" id="intermediate-guide">
+                    <h3>Enhanced VR Experience</h3>
+                    <div class="guide-grid">
+                        <div class="guide-item">
+                            <i class="fas fa-desktop"></i>
+                            <h4>PC VR Systems</h4>
+                            <p>Connect VR headsets to gaming PCs for higher resolution and better performance.</p>
+                            <ul>
+                                <li>Cost: $400-$1000 (headset only)</li>
+                                <li>Requirements: Gaming PC</li>
+                                <li>Best for: High-quality immersion</li>
+                            </ul>
+                        </div>
+                        <div class="guide-item">
+                            <i class="fas fa-gamepad"></i>
+                            <h4>Motion Controllers</h4>
+                            <p>Add hand tracking for interactive experiences and better navigation.</p>
+                            <ul>
+                                <li>Cost: Included with most systems</li>
+                                <li>Requirements: Compatible headset</li>
+                                <li>Best for: Interactive exploration</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="guide-content" id="advanced-guide">
+                    <h3>Professional VR Setup</h3>
+                    <div class="guide-grid">
+                        <div class="guide-item">
+                            <i class="fas fa-vr-cardboard"></i>
+                            <h4>High-End VR Systems</h4>
+                            <p>Professional-grade systems like Varjo or HTC Vive Pro offer unparalleled quality.</p>
+                            <ul>
+                                <li>Cost: $1000-$6000</li>
+                                <li>Requirements: High-end PC</li>
+                                <li>Best for: Professional use</li>
+                            </ul>
+                        </div>
+                        <div class="guide-item">
+                            <i class="fas fa-arrows-alt"></i>
+                            <h4>Room-Scale VR</h4>
+                            <p>Set up tracking stations for walking around in virtual spaces.</p>
+                            <ul>
+                                <li>Cost: $200-$500 additional</li>
+                                <li>Requirements: Large space, base stations</li>
+                                <li>Best for: Maximum immersion</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- VR Setup Modal -->
+    <div id="vrSetupModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Setup Your VR Experience</h3>
+                <button class="close-modal" onclick="closeModal('vrSetupModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="setup-steps">
+                    <div class="setup-step active">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>Choose Your VR Device</h4>
+                            <p>Select the type of VR equipment you'll be using:</p>
+                            <div class="device-options">
+                                <label class="device-option">
+                                    <input type="radio" name="vrDevice" value="smartphone" checked>
+                                    <i class="fas fa-mobile-alt"></i>
+                                    <span>Smartphone VR</span>
+                                </label>
+                                <label class="device-option">
+                                    <input type="radio" name="vrDevice" value="standalone">
+                                    <i class="fas fa-headset"></i>
+                                    <span>Standalone Headset</span>
+                                </label>
+                                <label class="device-option">
+                                    <input type="radio" name="vrDevice" value="pcvr">
+                                    <i class="fas fa-desktop"></i>
+                                    <span>PC VR System</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="setup-step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>Configure Settings</h4>
+                            <div class="settings-options">
+                                <label class="setting-option">
+                                    <input type="checkbox" id="motionControls" checked>
+                                    <span>Enable Motion Controls</span>
+                                </label>
+                                <label class="setting-option">
+                                    <input type="checkbox" id="audioNarration" checked>
+                                    <span>Audio Narration</span>
+                                </label>
+                                <label class="setting-option">
+                                    <input type="checkbox" id="interactiveElements" checked>
+                                    <span>Interactive Elements</span>
+                                </label>
+                                <label class="setting-option">
+                                    <input type="checkbox" id="comfortMode">
+                                    <span>Comfort Mode (Reduced Motion)</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="setup-step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>Ready to Explore!</h4>
+                            <p>Your VR experience is configured. Start with our tutorial or jump right into a tour.</p>
+                            <div class="setup-actions">
+                                <button class="btn-secondary" onclick="startTutorial()">
+                                    <i class="fas fa-graduation-cap"></i> Start Tutorial
+                                </button>
+                                <button class="btn-primary" onclick="startVRTour()">
+                                    <i class="fas fa-play"></i> Begin Tour
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="setup-navigation">
+                    <button class="btn-secondary" id="prevStep" onclick="previousStep()" disabled>
+                        <i class="fas fa-arrow-left"></i> Previous
+                    </button>
+                    <button class="btn-primary" id="nextStep" onclick="nextStep()">
+                        Next <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tour Viewer Modal -->
+    <div id="tourViewerModal" class="modal fullscreen">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="tourViewerTitle">Virtual Tour</h3>
+                <div class="viewer-controls">
+                    <button class="control-btn" onclick="tourControl('info')">
+                        <i class="fas fa-info"></i>
+                    </button>
+                    <button class="control-btn" onclick="tourControl('audio')">
+                        <i class="fas fa-volume-up"></i>
+                    </button>
+                    <button class="control-btn" onclick="tourControl('settings')">
+                        <i class="fas fa-cog"></i>
+                    </button>
+                    <button class="close-modal" onclick="closeTourViewer()">&times;</button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="tour-viewer" id="tourViewer">
+                    <div class="viewer-placeholder">
+                        <i class="fas fa-vr-cardboard"></i>
+                        <h3>Virtual Tour Experience</h3>
+                        <p>Loading immersive environment...</p>
+                        <div class="loading-bar">
+                            <div class="loading-progress"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="viewer-navigation">
+                    <button class="nav-btn" onclick="navigateTour('prev')">
+                        <i class="fas fa-arrow-left"></i> Previous
+                    </button>
+                    <div class="tour-progress">
+                        <span class="progress-text">Point 1 of 12</span>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 8%;"></div>
+                        </div>
+                    </div>
+                    <button class="nav-btn" onclick="navigateTour('next')">
+                        Next <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/virtual-tours.js"></script>
+</body>
+</html>

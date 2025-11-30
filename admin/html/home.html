@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Indian Heritage</title>
+    <link rel="stylesheet" href="../css/home.css">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h2>Admin Panel</h2>
+                <p>Indian Heritage Monuments</p>
+            </div>
+            <ul class="sidebar-nav">
+                <li><a href="home.html" class="nav-link active">Dashboard</a></li>
+                <li><a href="answers.html" class="nav-link">Answers Inbox</a></li>
+                <li><a href="sites.html" class="nav-link">Heritage Sites</a></li>
+                <li><a href="users.html" class="nav-link">User Management</a></li>
+                <li><a href="discussions.html" class="nav-link">Discussions</a></li>
+                <li><a href="health.html" class="nav-link">System Health</a></li>
+                <li><a href="profile.html" class="nav-link">Profile</a></li>
+            </ul>
+            <div class="sidebar-footer">
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="content-header">
+                <h1>Admin Dashboard</h1>
+                <div class="user-info">
+                    <span id="adminName">Loading...</span>
+                    <span id="adminRole" class="role-badge">Admin</span>
+                </div>
+            </header>
+
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <div class="stat-icon">🏛️</div>
+                    <div class="stat-info">
+                        <h3>45</h3>
+                        <p>Heritage Sites</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-info">
+                        <h3>1,234</h3>
+                        <p>Registered Users</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">💬</div>
+                    <div class="stat-info">
+                        <h3>89</h3>
+                        <p>Pending Questions</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-info">
+                        <h3>256</h3>
+                        <p>Approved Answers</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-content">
+                <div class="content-section">
+                    <h2>Recent Activity</h2>
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <div class="activity-icon">➕</div>
+                            <div class="activity-details">
+                                <p><strong>New user registered:</strong> Rajesh Kumar (Cultural Enthusiast)</p>
+                                <span class="activity-time">2 minutes ago</span>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon">❓</div>
+                            <div class="activity-details">
+                                <p><strong>New question posted:</strong> "Best time to visit Taj Mahal?"</p>
+                                <span class="activity-time">15 minutes ago</span>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon">✅</div>
+                            <div class="activity-details">
+                                <p><strong>Site approved:</strong> Hampi Temple Complex</p>
+                                <span class="activity-time">1 hour ago</span>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon">👤</div>
+                            <div class="activity-details">
+                                <p><strong>User role updated:</strong> Priya Sharma → Content Creator</p>
+                                <span class="activity-time">2 hours ago</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h2>Quick Actions</h2>
+                    <div class="quick-actions">
+                        <button class="action-btn" onclick="location.href='sites.html'">
+                            <span>🏛️</span>
+                            Add New Site
+                        </button>
+                        <button class="action-btn" onclick="location.href='users.html'">
+                            <span>👥</span>
+                            Manage Users
+                        </button>
+                        <button class="action-btn" onclick="location.href='answers.html'">
+                            <span>💬</span>
+                            Review Answers
+                        </button>
+                        <button class="action-btn" onclick="location.href='discussions.html'">
+                            <span>📝</span>
+                            Moderate Discussions
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/home.js"></script>
+</body>
+</html>

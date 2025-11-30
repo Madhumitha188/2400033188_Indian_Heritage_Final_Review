@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Answers Inbox - Admin</title>
+    <link rel="stylesheet" href="../css/answers.css">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div class="admin-container">
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h2>Admin Panel</h2>
+                <p>Answers Management</p>
+            </div>
+            <ul class="sidebar-nav">
+                <li><a href="home.html" class="nav-link">Dashboard</a></li>
+                <li><a href="answers.html" class="nav-link active">Answers Inbox</a></li>
+                <li><a href="sites.html" class="nav-link">Heritage Sites</a></li>
+                <li><a href="users.html" class="nav-link">User Management</a></li>
+                <li><a href="discussions.html" class="nav-link">Discussions</a></li>
+                <li><a href="health.html" class="nav-link">System Health</a></li>
+                <li><a href="profile.html" class="nav-link">Profile</a></li>
+            </ul>
+            <div class="sidebar-footer">
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <header class="content-header">
+                <h1>Answers Inbox</h1>
+                <div class="header-actions">
+                    <div class="filter-group">
+                        <select id="statusFilter" onchange="filterAnswers()">
+                            <option value="all">All Answers</option>
+                            <option value="pending">Pending Review</option>
+                            <option value="approved">Approved</option>
+                            <option value="rejected">Rejected</option>
+                        </select>
+                        <input type="text" id="searchAnswers" placeholder="Search answers..." onkeyup="searchAnswers()">
+                    </div>
+                </div>
+            </header>
+
+            <div class="answers-container">
+                <div class="answers-stats">
+                    <div class="stat-item">
+                        <span class="stat-number" id="totalAnswers">0</span>
+                        <span class="stat-label">Total Answers</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="pendingAnswers">0</span>
+                        <span class="stat-label">Pending Review</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="approvedAnswers">0</span>
+                        <span class="stat-label">Approved</span>
+                    </div>
+                </div>
+
+                <div class="answers-list" id="answersList">
+                    <!-- Answers will be loaded here -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/answers.js"></script>
+</body>
+</html>

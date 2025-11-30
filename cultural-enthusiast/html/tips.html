@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Tips - Cultural Enthusiast</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/tips.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-monument"></i> Cultural Enthusiast</h2>
+                <p>Explore World Heritage</p>
+            </div>
+            <ul class="sidebar-nav">
+                <li><a href="home.html" class="nav-link"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="heritage-sites.html" class="nav-link"><i class="fas fa-landmark"></i> Heritage Sites</a></li>
+                <li><a href="virtual-tours.html" class="nav-link"><i class="fas fa-vr-cardboard"></i> Virtual Tours</a></li>
+                <li class="active"><a href="tips.html" class="nav-link"><i class="fas fa-lightbulb"></i> Travel Tips</a></li>
+                <li><a href="chat.html" class="nav-link"><i class="fas fa-comments"></i> Community</a></li>
+                <li><a href="about.html" class="nav-link"><i class="fas fa-info-circle"></i> About</a></li>
+                <li><a href="profile.html" class="nav-link"><i class="fas fa-user"></i> Profile</a></li>
+            </ul>
+            <div class="sidebar-footer">
+                <button class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="content-header">
+                <h1>Cultural Travel Tips</h1>
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <span id="username">Welcome, Explorer!</span>
+                </div>
+            </header>
+
+            <!-- Search and Filter -->
+            <section class="tips-controls">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="tipSearch" placeholder="Search tips...">
+                    <button class="search-btn" onclick="searchTips()">Search</button>
+                </div>
+                
+                <div class="filter-controls">
+                    <div class="filter-group">
+                        <label for="categoryFilter">Category:</label>
+                        <select id="categoryFilter" onchange="filterTips()">
+                            <option value="all">All Categories</option>
+                            <option value="planning">Trip Planning</option>
+                            <option value="cultural">Cultural Etiquette</option>
+                            <option value="safety">Safety & Health</option>
+                            <option value="photography">Photography</option>
+                            <option value="budget">Budget Travel</option>
+                            <option value="sustainable">Sustainable Travel</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="regionFilter">Region:</label>
+                        <select id="regionFilter" onchange="filterTips()">
+                            <option value="all">All Regions</option>
+                            <option value="asia">Asia</option>
+                            <option value="europe">Europe</option>
+                            <option value="africa">Africa</option>
+                            <option value="americas">Americas</option>
+                            <option value="middle-east">Middle East</option>
+                            <option value="oceania">Oceania</option>
+                        </select>
+                    </div>
+                    
+                    <button class="filter-reset" onclick="resetFilters()">Reset Filters</button>
+                </div>
+            </section>
+
+            <!-- Featured Tips -->
+            <section class="featured-tips">
+                <h2>Featured Travel Tips</h2>
+                <div class="featured-carousel">
+                    <div class="carousel-container">
+                        <div class="carousel-track" id="carouselTrack">
+                            <!-- Featured tips will be populated by JavaScript -->
+                        </div>
+                    </div>
+                    <button class="carousel-btn prev" onclick="moveCarousel(-1)">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="carousel-btn next" onclick="moveCarousel(1)">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Tips Grid -->
+            <section class="tips-section">
+                <div class="section-header">
+                    <h2>Travel Tips & Advice</h2>
+                    <div class="view-controls">
+                        <button class="view-btn active" data-view="grid" onclick="changeView('grid')">
+                            <i class="fas fa-th"></i> Grid
+                        </button>
+                        <button class="view-btn" data-view="list" onclick="changeView('list')">
+                            <i class="fas fa-list"></i> List
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tips Grid View -->
+                <div class="tips-grid" id="tipsGrid">
+                    <!-- Tips will be populated by JavaScript -->
+                </div>
+
+                <!-- Tips List View (Hidden by default) -->
+                <div class="tips-list" id="tipsList" style="display: none;">
+                    <!-- List view will be populated by JavaScript -->
+                </div>
+
+                <!-- Load More Button -->
+                <div class="load-more-container">
+                    <button class="load-more-btn" id="loadMore" onclick="loadMoreTips()">
+                        <i class="fas fa-plus"></i> Load More Tips
+                    </button>
+                </div>
+            </section>
+
+            <!-- Categories Overview -->
+            <section class="categories-section">
+                <h2>Browse by Category</h2>
+                <div class="categories-grid">
+                    <div class="category-card" data-category="planning">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <h3>Trip Planning</h3>
+                        <p>Preparation and itinerary tips</p>
+                        <span class="tip-count">24 tips</span>
+                    </div>
+                    <div class="category-card" data-category="cultural">
+                        <i class="fas fa-hands-helping"></i>
+                        <h3>Cultural Etiquette</h3>
+                        <p>Respect local customs and traditions</p>
+                        <span class="tip-count">18 tips</span>
+                    </div>
+                    <div class="category-card" data-category="safety">
+                        <i class="fas fa-shield-alt"></i>
+                        <h3>Safety & Health</h3>
+                        <p>Stay safe and healthy while traveling</p>
+                        <span class="tip-count">15 tips</span>
+                    </div>
+                    <div class="category-card" data-category="photography">
+                        <i class="fas fa-camera"></i>
+                        <h3>Photography</h3>
+                        <p>Capture amazing heritage photos</p>
+                        <span class="tip-count">12 tips</span>
+                    </div>
+                    <div class="category-card" data-category="budget">
+                        <i class="fas fa-wallet"></i>
+                        <h3>Budget Travel</h3>
+                        <p>Save money while exploring</p>
+                        <span class="tip-count">20 tips</span>
+                    </div>
+                    <div class="category-card" data-category="sustainable">
+                        <i class="fas fa-leaf"></i>
+                        <h3>Sustainable Travel</h3>
+                        <p>Eco-friendly travel practices</p>
+                        <span class="tip-count">14 tips</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Travel Resources -->
+            <section class="resources-section">
+                <h2>Travel Resources</h2>
+                <div class="resources-grid">
+                    <div class="resource-card">
+                        <i class="fas fa-passport"></i>
+                        <h3>Visa Information</h3>
+                        <p>Complete guide to visa requirements for different countries</p>
+                        <a href="#" class="resource-link">Explore Visa Guide <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    <div class="resource-card">
+                        <i class="fas fa-language"></i>
+                        <h3>Language Guide</h3>
+                        <p>Essential phrases for cultural travelers</p>
+                        <a href="#" class="resource-link">Learn Phrases <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    <div class="resource-card">
+                        <i class="fas fa-cloud-sun"></i>
+                        <h3>Weather Guide</h3>
+                        <p>Best times to visit different regions</p>
+                        <a href="#" class="resource-link">Check Weather <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    <div class="resource-card">
+                        <i class="fas fa-exchange-alt"></i>
+                        <h3>Currency Converter</h3>
+                        <p>Real-time exchange rates and conversion</p>
+                        <a href="#" class="resource-link">Convert Currency <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Community Tips -->
+            <section class="community-tips">
+                <div class="community-header">
+                    <h2>Tips from Our Community</h2>
+                    <button class="btn-primary" onclick="showTipForm()">
+                        <i class="fas fa-plus"></i> Share Your Tip
+                    </button>
+                </div>
+                
+                <div class="community-grid" id="communityTips">
+                    <!-- Community tips will be populated by JavaScript -->
+                </div>
+                
+                <div class="empty-state" id="communityEmpty" style="display: none;">
+                    <i class="fas fa-users"></i>
+                    <h4>No community tips yet</h4>
+                    <p>Be the first to share your travel wisdom!</p>
+                    <button class="btn-primary" onclick="showTipForm()">Share a Tip</button>
+                </div>
+            </section>
+
+            <!-- Travel Checklist -->
+            <section class="checklist-section">
+                <h2>Essential Travel Checklist</h2>
+                <div class="checklist-container">
+                    <div class="checklist-category">
+                        <h3>📋 Pre-Trip Preparation</h3>
+                        <div class="checklist-items">
+                            <label class="checklist-item">
+                                <input type="checkbox">
+                                <span class="checkmark"></span>
+                                Research destination customs and etiquette
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox">
+                                <span class="checkmark"></span>
+                                Check visa requirements and apply if needed
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox">
+                                <span class="checkmark"></span>
+                                Get necessary vaccinations and medications
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox">
+                                <span class="checkmark"></span>
+                                Purchase travel insurance
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox">
+                                <span class="checkmark"></span>
+                                Learn basic local phrases
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="checklist-category">
+                        <h3>🎒 Packing Essentials</h3>
+                        <div class="checklist-items">
+                            <label class="checklist-item">
+                                <input type="checkbox">
+                                <span class="checkmark"></span>
+                                Comfortable walking shoes
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox">
+                                <span class="checkmark"></span>
+                                Weather-appropriate clothing
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox">
+                                <span class="checkmark"></span>
+                                Modest attire for religious sites
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox">
+                                <span class="checkmark"></span>
+                                Portable charger and adapters
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox">
+                                <span class="checkmark"></span>
+                                First aid kit and medications
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="checklist-category">
+                        <h3>📍 On-Site Considerations</h3>
+                        <div class="checklist-items">
+                            <label class="checklist-item">
+                                <input type="checkbox">
+                                <span class="checkmark"></span>
+                                Respect photography restrictions
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox">
+                                <span class="checkmark"></span>
+                                Follow site-specific rules and guidelines
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox">
+                                <span class="checkmark"></span>
+                                Stay hydrated and take breaks
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox">
+                                <span class="checkmark"></span>
+                                Keep valuables secure
+                            </label>
+                            <label class="checklist-item">
+                                <input type="checkbox">
+                                <span class="checkmark"></span>
+                                Be mindful of local customs
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="checklist-actions">
+                    <button class="btn-secondary" onclick="resetChecklist()">
+                        <i class="fas fa-redo"></i> Reset Checklist
+                    </button>
+                    <button class="btn-primary" onclick="saveChecklist()">
+                        <i class="fas fa-save"></i> Save Progress
+                    </button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Share Tip Modal -->
+    <div id="tipModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Share Your Travel Tip</h3>
+                <button class="close-modal" onclick="closeModal('tipModal')">&times;</button>
+            </div>
+            <form class="tip-form" id="tipForm">
+                <div class="form-group">
+                    <label for="tipTitle">Tip Title *</label>
+                    <input type="text" id="tipTitle" placeholder="e.g., Best time to visit ancient sites" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="tipCategory">Category *</label>
+                    <select id="tipCategory" required>
+                        <option value="">Select a category</option>
+                        <option value="planning">Trip Planning</option>
+                        <option value="cultural">Cultural Etiquette</option>
+                        <option value="safety">Safety & Health</option>
+                        <option value="photography">Photography</option>
+                        <option value="budget">Budget Travel</option>
+                        <option value="sustainable">Sustainable Travel</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="tipRegion">Region</label>
+                    <select id="tipRegion">
+                        <option value="">Any Region</option>
+                        <option value="asia">Asia</option>
+                        <option value="europe">Europe</option>
+                        <option value="africa">Africa</option>
+                        <option value="americas">Americas</option>
+                        <option value="middle-east">Middle East</option>
+                        <option value="oceania">Oceania</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="tipContent">Your Tip *</label>
+                    <textarea id="tipContent" rows="6" placeholder="Share your valuable travel advice..." required></textarea>
+                    <div class="char-count"><span id="tipCharCount">0</span>/500</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="tipExperience">Your Experience</label>
+                    <textarea id="tipExperience" rows="3" placeholder="Optional: Share the story behind this tip"></textarea>
+                </div>
+                
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closeModal('tipModal')">Cancel</button>
+                    <button type="submit" class="btn-primary">Share Tip</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Tip Detail Modal -->
+    <div id="tipDetailModal" class="modal">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h3 id="tipDetailTitle">Tip Details</h3>
+                <button class="close-modal" onclick="closeModal('tipDetailModal')">&times;</button>
+            </div>
+            <div class="modal-body" id="tipDetailContent">
+                <!-- Tip details will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/tips.js"></script>
+</body>
+</html>

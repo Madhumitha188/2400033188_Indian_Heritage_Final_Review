@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Site Details - Cultural Enthusiast</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/site-detail.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-monument"></i> Cultural Enthusiast</h2>
+                <p>Explore World Heritage</p>
+            </div>
+            <ul class="sidebar-nav">
+                <li><a href="home.html" class="nav-link"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="heritage-sites.html" class="nav-link"><i class="fas fa-landmark"></i> Heritage Sites</a></li>
+                <li><a href="virtual-tours.html" class="nav-link"><i class="fas fa-vr-cardboard"></i> Virtual Tours</a></li>
+                <li><a href="tips.html" class="nav-link"><i class="fas fa-lightbulb"></i> Travel Tips</a></li>
+                <li><a href="chat.html" class="nav-link"><i class="fas fa-comments"></i> Community</a></li>
+                <li><a href="about.html" class="nav-link"><i class="fas fa-info-circle"></i> About</a></li>
+                <li><a href="profile.html" class="nav-link"><i class="fas fa-user"></i> Profile</a></li>
+            </ul>
+            <div class="sidebar-footer">
+                <button class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="content-header">
+                <div class="breadcrumb">
+                    <a href="heritage-sites.html"><i class="fas fa-arrow-left"></i> Back to Sites</a>
+                </div>
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <span id="username">Welcome, Explorer!</span>
+                </div>
+            </header>
+
+            <!-- Site Hero Section -->
+            <section class="site-hero">
+                <div class="hero-image">
+                    <img id="siteMainImage" src="" alt="Site Image">
+                    <div class="image-badges">
+                        <span class="badge-unesco" id="unescoBadge">UNESCO</span>
+                        <span class="badge-featured" id="featuredBadge">Featured</span>
+                    </div>
+                    <button class="image-fullscreen" onclick="toggleFullscreen()">
+                        <i class="fas fa-expand"></i>
+                    </button>
+                </div>
+                
+                <div class="hero-content">
+                    <div class="site-header">
+                        <h1 id="siteName">Loading...</h1>
+                        <div class="site-actions">
+                            <button class="btn-favorite" id="favoriteBtn" onclick="toggleFavorite()">
+                                <i class="far fa-heart"></i> Add to Favorites
+                            </button>
+                            <button class="btn-visit" id="visitBtn" onclick="toggleVisitList()">
+                                <i class="fas fa-map-marker-alt"></i> Add to Visit List
+                            </button>
+                            <button class="btn-share" onclick="shareSite()">
+                                <i class="fas fa-share"></i> Share
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="site-meta">
+                        <div class="meta-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span id="siteLocation">Loading location...</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-clock"></i>
+                            <span id="siteYear">Loading year...</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-tag"></i>
+                            <span id="siteCategory">Loading category...</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-globe-americas"></i>
+                            <span id="siteCountry">Loading country...</span>
+                        </div>
+                    </div>
+                    
+                    <p class="site-description" id="siteDescription">Loading description...</p>
+                </div>
+            </section>
+
+            <!-- Image Gallery -->
+            <section class="image-gallery">
+                <h2>Image Gallery</h2>
+                <div class="gallery-container" id="imageGallery">
+                    <!-- Images will be populated by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Detailed Information Tabs -->
+            <section class="info-tabs">
+                <div class="tabs-header">
+                    <button class="tab-btn active" data-tab="overview" onclick="switchTab('overview')">
+                        <i class="fas fa-info-circle"></i> Overview
+                    </button>
+                    <button class="tab-btn" data-tab="history" onclick="switchTab('history')">
+                        <i class="fas fa-history"></i> History
+                    </button>
+                    <button class="tab-btn" data-tab="architecture" onclick="switchTab('architecture')">
+                        <i class="fas fa-archway"></i> Architecture
+                    </button>
+                    <button class="tab-btn" data-tab="visiting" onclick="switchTab('visiting')">
+                        <i class="fas fa-map-signs"></i> Visiting Info
+                    </button>
+                    <button class="tab-btn" data-tab="reviews" onclick="switchTab('reviews')">
+                        <i class="fas fa-star"></i> Reviews
+                    </button>
+                </div>
+
+                <!-- Overview Tab -->
+                <div class="tab-content active" id="overview-tab">
+                    <div class="tab-section">
+                        <h3>Site Overview</h3>
+                        <div class="overview-content" id="overviewContent">
+                            <!-- Content will be populated by JavaScript -->
+                        </div>
+                    </div>
+                    
+                    <div class="tab-section">
+                        <h3>Quick Facts</h3>
+                        <div class="facts-grid" id="factsGrid">
+                            <!-- Facts will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- History Tab -->
+                <div class="tab-content" id="history-tab">
+                    <div class="tab-section">
+                        <h3>Historical Timeline</h3>
+                        <div class="timeline" id="historyTimeline">
+                            <!-- Timeline will be populated by JavaScript -->
+                        </div>
+                    </div>
+                    
+                    <div class="tab-section">
+                        <h3>Cultural Significance</h3>
+                        <div class="significance-content" id="significanceContent">
+                            <!-- Content will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Architecture Tab -->
+                <div class="tab-content" id="architecture-tab">
+                    <div class="tab-section">
+                        <h3>Architectural Features</h3>
+                        <div class="architecture-content" id="architectureContent">
+                            <!-- Content will be populated by JavaScript -->
+                        </div>
+                    </div>
+                    
+                    <div class="tab-section">
+                        <h3>Construction Details</h3>
+                        <div class="construction-details" id="constructionDetails">
+                            <!-- Details will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visiting Info Tab -->
+                <div class="tab-content" id="visiting-tab">
+                    <div class="tab-section">
+                        <h3>Visitor Information</h3>
+                        <div class="visitor-info-grid">
+                            <div class="info-card">
+                                <i class="fas fa-clock"></i>
+                                <h4>Opening Hours</h4>
+                                <div id="openingHours">Loading...</div>
+                            </div>
+                            <div class="info-card">
+                                <i class="fas fa-ticket-alt"></i>
+                                <h4>Ticket Prices</h4>
+                                <div id="ticketPrices">Loading...</div>
+                            </div>
+                            <div class="info-card">
+                                <i class="fas fa-bus"></i>
+                                <h4>Getting There</h4>
+                                <div id="transportationInfo">Loading...</div>
+                            </div>
+                            <div class="info-card">
+                                <i class="fas fa-utensils"></i>
+                                <h4>Facilities</h4>
+                                <div id="facilitiesInfo">Loading...</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tab-section">
+                        <h3>Location Map</h3>
+                        <div class="map-container">
+                            <div class="map-placeholder" id="siteMap">
+                                <i class="fas fa-map-marked-alt"></i>
+                                <p>Interactive map showing site location</p>
+                                <button class="btn-primary" onclick="openMaps()">Open in Maps</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reviews Tab -->
+                <div class="tab-content" id="reviews-tab">
+                    <div class="tab-section">
+                        <div class="reviews-header">
+                            <h3>Visitor Reviews</h3>
+                            <div class="rating-overview">
+                                <div class="average-rating">
+                                    <span class="rating-stars">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star-half-alt"></i>
+                                    </span>
+                                    <span class="rating-value" id="averageRating">4.5</span>
+                                    <span class="rating-count">(<span id="reviewCount">0</span> reviews)</span>
+                                </div>
+                                <button class="btn-primary" onclick="showReviewForm()">
+                                    <i class="fas fa-plus"></i> Write a Review
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="reviews-container" id="reviewsContainer">
+                            <!-- Reviews will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Related Sites -->
+            <section class="related-sites">
+                <h2>Related Heritage Sites</h2>
+                <div class="related-grid" id="relatedSites">
+                    <!-- Related sites will be populated by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Virtual Tour Section -->
+            <section class="virtual-tour">
+                <div class="tour-header">
+                    <h2>Virtual Experience</h2>
+                    <p>Explore this site through our immersive virtual tour</p>
+                </div>
+                <div class="tour-container">
+                    <div class="tour-placeholder" id="virtualTour">
+                        <i class="fas fa-vr-cardboard"></i>
+                        <h3>Virtual Tour Available</h3>
+                        <p>Experience this heritage site in 360° virtual reality</p>
+                        <button class="btn-primary" onclick="startVirtualTour()">
+                            <i class="fas fa-play"></i> Start Virtual Tour
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Review Modal -->
+    <div id="reviewModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Write a Review</h3>
+                <button class="close-modal" onclick="closeModal('reviewModal')">&times;</button>
+            </div>
+            <form class="review-form" id="reviewForm">
+                <div class="form-group">
+                    <label>Your Rating</label>
+                    <div class="rating-input">
+                        <span class="stars">
+                            <i class="far fa-star" data-rating="1"></i>
+                            <i class="far fa-star" data-rating="2"></i>
+                            <i class="far fa-star" data-rating="3"></i>
+                            <i class="far fa-star" data-rating="4"></i>
+                            <i class="far fa-star" data-rating="5"></i>
+                        </span>
+                        <span class="rating-text">Select a rating</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="reviewTitle">Review Title</label>
+                    <input type="text" id="reviewTitle" placeholder="Summarize your experience" required>
+                </div>
+                <div class="form-group">
+                    <label for="reviewContent">Your Review</label>
+                    <textarea id="reviewContent" rows="5" placeholder="Share your experience visiting this site..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="visitDate">Date of Visit</label>
+                    <input type="date" id="visitDate">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closeModal('reviewModal')">Cancel</button>
+                    <button type="submit" class="btn-primary">Submit Review</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Fullscreen Image Modal -->
+    <div id="imageModal" class="modal fullscreen">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalImageTitle">Image View</h3>
+                <button class="close-modal" onclick="closeModal('imageModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <img id="fullscreenImage" src="" alt="Fullscreen view">
+                <button class="nav-btn prev" onclick="navigateGallery(-1)">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="nav-btn next" onclick="navigateGallery(1)">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/site-detail.js"></script>
+</body>
+</html>

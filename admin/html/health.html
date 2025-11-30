@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Health - Admin</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/health.css">
+</head>
+<body>
+    <div class="admin-container">
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h2>Admin Panel</h2>
+                <p>System Health</p>
+            </div>
+            <ul class="sidebar-nav">
+                <li><a href="home.html" class="nav-link">Dashboard</a></li>
+                <li><a href="answers.html" class="nav-link">Answers Inbox</a></li>
+                <li><a href="sites.html" class="nav-link">Heritage Sites</a></li>
+                <li><a href="users.html" class="nav-link">User Management</a></li>
+                <li><a href="discussions.html" class="nav-link">Discussions</a></li>
+                <li><a href="health.html" class="nav-link active">System Health</a></li>
+                <li><a href="profile.html" class="nav-link">Profile</a></li>
+            </ul>
+            <div class="sidebar-footer">
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <header class="content-header">
+                <h1>System Health Dashboard</h1>
+                <div class="header-actions">
+                    <div class="filter-group">
+                        <select id="timeRange" onchange="updateHealthData()">
+                            <option value="realtime">Real-time</option>
+                            <option value="1h">Last 1 Hour</option>
+                            <option value="24h">Last 24 Hours</option>
+                            <option value="7d">Last 7 Days</option>
+                        </select>
+                        <button class="btn-secondary" onclick="refreshHealthData()" title="Refresh Data">
+                            🔄 Refresh
+                        </button>
+                    </div>
+                    <button class="btn-primary" onclick="runSystemDiagnostic()">🛠️ Run Diagnostic</button>
+                </div>
+            </header>
+
+            <!-- System Overview -->
+            <div class="health-overview">
+                <div class="overview-card status-optimal">
+                    <div class="overview-icon">✅</div>
+                    <div class="overview-content">
+                        <h3>System Status</h3>
+                        <span class="status-text">All Systems Operational</span>
+                    </div>
+                </div>
+                <div class="overview-card">
+                    <div class="overview-icon">🕒</div>
+                    <div class="overview-content">
+                        <h3>Uptime</h3>
+                        <span class="uptime-text">99.98%</span>
+                    </div>
+                </div>
+                <div class="overview-card">
+                    <div class="overview-icon">👥</div>
+                    <div class="overview-content">
+                        <h3>Active Users</h3>
+                        <span class="users-text">1,247</span>
+                    </div>
+                </div>
+                <div class="overview-card">
+                    <div class="overview-icon">⚡</div>
+                    <div class="overview-content">
+                        <h3>Response Time</h3>
+                        <span class="response-text">128ms</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Health Metrics Grid -->
+            <div class="health-metrics">
+                <!-- Server Health -->
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <h3>🖥️ Server Health</h3>
+                        <span class="metric-status status-healthy">Healthy</span>
+                    </div>
+                    <div class="metric-content">
+                        <div class="metric-item">
+                            <span class="metric-label">CPU Usage</span>
+                            <div class="metric-bar">
+                                <div class="metric-progress" style="width: 45%; background: #27ae60;"></div>
+                            </div>
+                            <span class="metric-value">45%</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-label">Memory Usage</span>
+                            <div class="metric-bar">
+                                <div class="metric-progress" style="width: 68%; background: #f39c12;"></div>
+                            </div>
+                            <span class="metric-value">68%</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-label">Disk Space</span>
+                            <div class="metric-bar">
+                                <div class="metric-progress" style="width: 82%; background: #e74c3c;"></div>
+                            </div>
+                            <span class="metric-value">82%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Database Health -->
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <h3>🗄️ Database Health</h3>
+                        <span class="metric-status status-healthy">Healthy</span>
+                    </div>
+                    <div class="metric-content">
+                        <div class="metric-item">
+                            <span class="metric-label">Connections</span>
+                            <span class="metric-value">24/50</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-label">Query Speed</span>
+                            <span class="metric-value">12ms</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-label">Backup Status</span>
+                            <span class="metric-value status-optimal">✅ Today 02:00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- API Performance -->
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <h3>🔗 API Performance</h3>
+                        <span class="metric-status status-healthy">Healthy</span>
+                    </div>
+                    <div class="metric-content">
+                        <div class="metric-item">
+                            <span class="metric-label">Success Rate</span>
+                            <span class="metric-value">99.7%</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-label">Avg Response</span>
+                            <span class="metric-value">89ms</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-label">Requests/Min</span>
+                            <span class="metric-value">1,248</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Security Status -->
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <h3>🛡️ Security Status</h3>
+                        <span class="metric-status status-healthy">Secure</span>
+                    </div>
+                    <div class="metric-content">
+                        <div class="metric-item">
+                            <span class="metric-label">Firewall</span>
+                            <span class="metric-value status-optimal">✅ Active</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-label">SSL Certificate</span>
+                            <span class="metric-value status-optimal">✅ Valid (45 days)</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-label">Last Scan</span>
+                            <span class="metric-value">2 hours ago</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Incidents & Logs -->
+            <div class="health-sections">
+                <!-- Recent Incidents -->
+                <div class="section-card">
+                    <div class="section-header">
+                        <h3>🚨 Recent Incidents</h3>
+                        <button class="btn-icon" onclick="viewAllIncidents()">View All</button>
+                    </div>
+                    <div class="incidents-list" id="incidentsList">
+                        <div class="incident-item">
+                            <div class="incident-severity low"></div>
+                            <div class="incident-content">
+                                <span class="incident-title">High API latency detected</span>
+                                <span class="incident-time">10 minutes ago • Resolved</span>
+                            </div>
+                        </div>
+                        <div class="incident-item">
+                            <div class="incident-severity medium"></div>
+                            <div class="incident-content">
+                                <span class="incident-title">Database connection spike</span>
+                                <span class="incident-time">3 hours ago • Monitoring</span>
+                            </div>
+                        </div>
+                        <div class="incident-item">
+                            <div class="incident-severity low"></div>
+                            <div class="incident-content">
+                                <span class="incident-title">CDN cache miss increase</span>
+                                <span class="incident-time">Yesterday • Resolved</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- System Logs -->
+                <div class="section-card">
+                    <div class="section-header">
+                        <h3>📊 System Logs</h3>
+                        <div class="log-actions">
+                            <button class="btn-icon" onclick="downloadLogs()">📥 Export</button>
+                            <button class="btn-icon" onclick="clearLogs()">🗑️ Clear</button>
+                        </div>
+                    </div>
+                    <div class="logs-container">
+                        <div class="log-entry">
+                            <span class="log-time">14:32:05</span>
+                            <span class="log-level info">INFO</span>
+                            <span class="log-message">User session cleanup completed</span>
+                        </div>
+                        <div class="log-entry">
+                            <span class="log-time">14:30:12</span>
+                            <span class="log-level warning">WARN</span>
+                            <span class="log-message">High memory usage detected on server-02</span>
+                        </div>
+                        <div class="log-entry">
+                            <span class="log-time">14:28:45</span>
+                            <span class="log-level success">SUCCESS</span>
+                            <span class="log-message">Backup completed successfully</span>
+                        </div>
+                        <div class="log-entry">
+                            <span class="log-time">14:25:33</span>
+                            <span class="log-level error">ERROR</span>
+                            <span class="log-message">Failed to connect to external API</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+                <h3>⚡ Quick Actions</h3>
+                <div class="action-buttons">
+                    <button class="action-btn" onclick="clearCache()">
+                        <span class="action-icon">🧹</span>
+                        <span>Clear Cache</span>
+                    </button>
+                    <button class="action-btn" onclick="restartServices()">
+                        <span class="action-icon">🔄</span>
+                        <span>Restart Services</span>
+                    </button>
+                    <button class="action-btn" onclick="runBackup()">
+                        <span class="action-icon">💾</span>
+                        <span>Run Backup</span>
+                    </button>
+                    <button class="action-btn" onclick="viewAnalytics()">
+                        <span class="action-icon">📈</span>
+                        <span>View Analytics</span>
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Diagnostic Modal -->
+    <div id="diagnosticModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🛠️ System Diagnostic</h2>
+                <span class="close" onclick="closeDiagnosticModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="diagnostic-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="diagnosticProgress"></div>
+                    </div>
+                    <span class="progress-text" id="progressText">Initializing diagnostic...</span>
+                </div>
+                <div class="diagnostic-results" id="diagnosticResults">
+                    <!-- Results will be populated here -->
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn-secondary" onclick="closeDiagnosticModal()">Close</button>
+                <button class="btn-primary" onclick="saveDiagnosticReport()">Save Report</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/health.js"></script>
+</body>
+</html>

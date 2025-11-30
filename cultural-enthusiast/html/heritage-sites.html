@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heritage Sites - Cultural Enthusiast</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/heritage-sites.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-monument"></i> Cultural Enthusiast</h2>
+                <p>Explore World Heritage</p>
+            </div>
+            <ul class="sidebar-nav">
+                <li><a href="home.html" class="nav-link"><i class="fas fa-home"></i> Home</a></li>
+                <li class="active"><a href="heritage-sites.html" class="nav-link"><i class="fas fa-landmark"></i> Heritage Sites</a></li>
+                <li><a href="virtual-tours.html" class="nav-link"><i class="fas fa-vr-cardboard"></i> Virtual Tours</a></li>
+                <li><a href="tips.html" class="nav-link"><i class="fas fa-lightbulb"></i> Travel Tips</a></li>
+                <li><a href="chat.html" class="nav-link"><i class="fas fa-comments"></i> Community</a></li>
+                <li><a href="about.html" class="nav-link"><i class="fas fa-info-circle"></i> About</a></li>
+                <li><a href="profile.html" class="nav-link"><i class="fas fa-user"></i> Profile</a></li>
+            </ul>
+            <div class="sidebar-footer">
+                <button class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="content-header">
+                <h1>Explore Heritage Sites</h1>
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <span id="username">Welcome, Explorer!</span>
+                </div>
+            </header>
+
+            <!-- Search and Filters -->
+            <section class="filters-section">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="siteSearch" placeholder="Search heritage sites...">
+                    <button class="search-btn" onclick="performSearch()">Search</button>
+                </div>
+                
+                <div class="filter-controls">
+                    <div class="filter-group">
+                        <label for="categoryFilter">Category:</label>
+                        <select id="categoryFilter" onchange="filterSites()">
+                            <option value="all">All Categories</option>
+                            <option value="temple">Temples</option>
+                            <option value="fort">Forts</option>
+                            <option value="palace">Palaces</option>
+                            <option value="monument">Monuments</option>
+                            <option value="unesco">UNESCO Sites</option>
+                            <option value="archaeological">Archaeological</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="countryFilter">Country:</label>
+                        <select id="countryFilter" onchange="filterSites()">
+                            <option value="all">All Countries</option>
+                            <option value="india">India</option>
+                            <option value="peru">Peru</option>
+                            <option value="france">France</option>
+                            <option value="italy">Italy</option>
+                            <option value="china">China</option>
+                            <option value="egypt">Egypt</option>
+                            <option value="mexico">Mexico</option>
+                            <option value="greece">Greece</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="eraFilter">Historical Era:</label>
+                        <select id="eraFilter" onchange="filterSites()">
+                            <option value="all">All Eras</option>
+                            <option value="ancient">Ancient</option>
+                            <option value="medieval">Medieval</option>
+                            <option value="renaissance">Renaissance</option>
+                            <option value="modern">Modern</option>
+                        </select>
+                    </div>
+                    
+                    <button class="filter-reset" onclick="resetFilters()">Reset Filters</button>
+                </div>
+            </section>
+
+            <!-- Stats Section -->
+            <section class="stats-section">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <i class="fas fa-landmark"></i>
+                        <div class="stat-info">
+                            <h3 id="totalSites">0</h3>
+                            <p>Total Sites</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-globe-americas"></i>
+                        <div class="stat-info">
+                            <h3 id="totalCountries">0</h3>
+                            <p>Countries</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-award"></i>
+                        <div class="stat-info">
+                            <h3 id="unescoSites">0</h3>
+                            <p>UNESCO Sites</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-clock"></i>
+                        <div class="stat-info">
+                            <h3 id="oldestSite">0</h3>
+                            <p>Oldest Site (BCE)</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sites Grid -->
+            <section class="sites-section">
+                <div class="section-header">
+                    <h2>Heritage Sites</h2>
+                    <div class="view-controls">
+                        <button class="view-btn active" data-view="grid" onclick="changeView('grid')">
+                            <i class="fas fa-th"></i> Grid
+                        </button>
+                        <button class="view-btn" data-view="list" onclick="changeView('list')">
+                            <i class="fas fa-list"></i> List
+                        </button>
+                        <button class="view-btn" data-view="map" onclick="changeView('map')">
+                            <i class="fas fa-map"></i> Map
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Sites Grid View -->
+                <div class="sites-grid" id="sitesGrid">
+                    <!-- Sites will be populated by JavaScript -->
+                </div>
+
+                <!-- Sites List View (Hidden by default) -->
+                <div class="sites-list" id="sitesList" style="display: none;">
+                    <!-- List view will be populated by JavaScript -->
+                </div>
+
+                <!-- Map View (Hidden by default) -->
+                <div class="map-view" id="mapView" style="display: none;">
+                    <div class="map-placeholder">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <h3>Interactive Map View</h3>
+                        <p>Explore heritage sites on our interactive world map</p>
+                        <button class="btn-primary" onclick="showMap()">Enable Map</button>
+                    </div>
+                </div>
+
+                <!-- Load More Button -->
+                <div class="load-more-container">
+                    <button class="load-more-btn" id="loadMore" onclick="loadMoreSites()">
+                        <i class="fas fa-plus"></i> Load More Sites
+                    </button>
+                </div>
+            </section>
+
+            <!-- Featured Sites Carousel -->
+            <section class="featured-section">
+                <h2>Featured UNESCO Sites</h2>
+                <div class="featured-carousel">
+                    <div class="carousel-container">
+                        <div class="carousel-track" id="carouselTrack">
+                            <!-- Featured sites will be populated by JavaScript -->
+                        </div>
+                    </div>
+                    <button class="carousel-btn prev" onclick="moveCarousel(-1)">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="carousel-btn next" onclick="moveCarousel(1)">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Categories Overview -->
+            <section class="categories-section">
+                <h2>Browse by Category</h2>
+                <div class="categories-grid">
+                    <div class="category-card" data-category="temple">
+                        <i class="fas fa-place-of-worship"></i>
+                        <h3>Temples</h3>
+                        <p>Religious and spiritual structures</p>
+                        <span class="site-count">128 sites</span>
+                    </div>
+                    <div class="category-card" data-category="fort">
+                        <i class="fas fa-fort-awesome"></i>
+                        <h3>Forts</h3>
+                        <p>Military and defensive architecture</p>
+                        <span class="site-count">76 sites</span>
+                    </div>
+                    <div class="category-card" data-category="palace">
+                        <i class="fas fa-crown"></i>
+                        <h3>Palaces</h3>
+                        <p>Royal residences and courts</p>
+                        <span class="site-count">54 sites</span>
+                    </div>
+                    <div class="category-card" data-category="monument">
+                        <i class="fas fa-monument"></i>
+                        <h3>Monuments</h3>
+                        <p>Memorials and iconic structures</p>
+                        <span class="site-count">89 sites</span>
+                    </div>
+                    <div class="category-card" data-category="archaeological">
+                        <i class="fas fa-archway"></i>
+                        <h3>Archaeological</h3>
+                        <p>Ancient ruins and excavations</p>
+                        <span class="site-count">63 sites</span>
+                    </div>
+                    <div class="category-card" data-category="unesco">
+                        <i class="fas fa-award"></i>
+                        <h3>UNESCO</h3>
+                        <p>World Heritage recognized sites</p>
+                        <span class="site-count">94 sites</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Site Detail Modal -->
+    <div id="siteModal" class="modal">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h3 id="modalSiteName">Site Details</h3>
+                <button class="close-modal" onclick="closeModal('siteModal')">&times;</button>
+            </div>
+            <div class="modal-body" id="modalSiteContent">
+                <!-- Site details will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/heritage-sites.js"></script>
+</body>
+</html>

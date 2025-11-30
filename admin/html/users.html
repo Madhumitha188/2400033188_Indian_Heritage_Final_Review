@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Management - Admin</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/users.css">
+</head>
+<body>
+    <div class="admin-container">
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h2>Admin Panel</h2>
+                <p>User Management</p>
+            </div>
+            <ul class="sidebar-nav">
+                <li><a href="home.html" class="nav-link">Dashboard</a></li>
+                <li><a href="answers.html" class="nav-link">Answers Inbox</a></li>
+                <li><a href="sites.html" class="nav-link">Heritage Sites</a></li>
+                <li><a href="users.html" class="nav-link active">User Management</a></li>
+                <li><a href="discussions.html" class="nav-link">Discussions</a></li>
+                <li><a href="health.html" class="nav-link">System Health</a></li>
+                <li><a href="profile.html" class="nav-link">Profile</a></li>
+            </ul>
+            <div class="sidebar-footer">
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <header class="content-header">
+                <h1>User Management</h1>
+                <div class="header-actions">
+                    <div class="filter-group">
+                        <select id="roleFilter" onchange="filterUsers()">
+                            <option value="all">All Roles</option>
+                            <option value="admin">Admin</option>
+                            <option value="moderator">Moderator</option>
+                            <option value="user">User</option>
+                            <option value="expert">Expert</option>
+                        </select>
+                        <select id="statusFilter" onchange="filterUsers()">
+                            <option value="all">All Status</option>
+                            <option value="active">Active</option>
+                            <option value="inactive">Inactive</option>
+                            <option value="suspended">Suspended</option>
+                        </select>
+                        <input type="text" id="searchUsers" placeholder="Search users..." onkeyup="searchUsers()">
+                    </div>
+                    <button class="btn-primary" onclick="showUserForm()">+ Add New User</button>
+                </div>
+            </header>
+
+            <div class="users-stats">
+                <div class="stat-item">
+                    <span class="stat-number" id="totalUsers">0</span>
+                    <span class="stat-label">Total Users</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="activeUsers">0</span>
+                    <span class="stat-label">Active</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="adminUsers">0</span>
+                    <span class="stat-label">Admins</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="newUsers">0</span>
+                    <span class="stat-label">New This Month</span>
+                </div>
+            </div>
+
+            <div class="users-container">
+                <div class="users-table-container">
+                    <table class="users-table">
+                        <thead>
+                            <tr>
+                                <th>
+                                    <input type="checkbox" id="selectAll" onchange="toggleSelectAll()">
+                                </th>
+                                <th>User</th>
+                                <th>Role</th>
+                                <th>Status</th>
+                                <th>Joined</th>
+                                <th>Activity</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody">
+                            <!-- Users will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add/Edit User Modal -->
+    <div id="userModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add New User</h2>
+                <span class="close" onclick="closeUserForm()">&times;</span>
+            </div>
+            <form id="userForm">
+                <input type="hidden" id="userId">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="userName">Full Name *</label>
+                        <input type="text" id="userName" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="userEmail">Email *</label>
+                        <input type="email" id="userEmail" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="userUsername">Username *</label>
+                        <input type="text" id="userUsername" name="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="userRole">Role *</label>
+                        <select id="userRole" name="role" required>
+                            <option value="user">User</option>
+                            <option value="expert">Expert</option>
+                            <option value="moderator">Moderator</option>
+                            <option value="admin">Admin</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="userPassword">Password *</label>
+                        <input type="password" id="userPassword" name="password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="userConfirmPassword">Confirm Password *</label>
+                        <input type="password" id="userConfirmPassword" name="confirmPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="userPhone">Phone</label>
+                        <input type="tel" id="userPhone" name="phone">
+                    </div>
+                    <div class="form-group">
+                        <label for="userLocation">Location</label>
+                        <input type="text" id="userLocation" name="location">
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="userBio">Bio</label>
+                        <textarea id="userBio" name="bio" rows="3" placeholder="Short bio about the user..."></textarea>
+                    </div>
+                    <div class="form-checkboxes">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="userActive" name="active" checked>
+                            <span class="checkmark"></span>
+                            Active Account
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="userVerified" name="verified">
+                            <span class="checkmark"></span>
+                            Verified User
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="userEmailVerified" name="emailVerified">
+                            <span class="checkmark"></span>
+                            Email Verified
+                        </label>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closeUserForm()">Cancel</button>
+                    <button type="submit" class="btn-primary">Save User</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- User Details Modal -->
+    <div id="userDetailsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>User Details</h2>
+                <span class="close" onclick="closeUserDetails()">&times;</span>
+            </div>
+            <div class="user-details" id="userDetailsContent">
+                <!-- User details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Bulk Actions Modal -->
+    <div id="bulkModal" class="modal">
+        <div class="modal-content confirm-modal">
+            <div class="modal-header">
+                <h2>Bulk Actions</h2>
+            </div>
+            <div class="modal-body">
+                <p>Apply action to <span id="selectedCount">0</span> selected users:</p>
+                <div class="bulk-actions">
+                    <select id="bulkAction">
+                        <option value="">Select Action</option>
+                        <option value="activate">Activate Accounts</option>
+                        <option value="deactivate">Deactivate Accounts</option>
+                        <option value="makeAdmin">Make Admin</option>
+                        <option value="makeUser">Make Regular User</option>
+                        <option value="delete">Delete Users</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn-secondary" onclick="closeBulkModal()">Cancel</button>
+                <button type="button" class="btn-primary" onclick="applyBulkAction()">Apply Action</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/users.js"></script>
+</body>
+</html>

@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - Cultural Enthusiast</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/profile.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-monument"></i> Cultural Enthusiast</h2>
+                <p>Explore World Heritage</p>
+            </div>
+            <ul class="sidebar-nav">
+                <li><a href="home.html" class="nav-link"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="heritage-sites.html" class="nav-link"><i class="fas fa-landmark"></i> Heritage Sites</a></li>
+                <li><a href="virtual-tours.html" class="nav-link"><i class="fas fa-vr-cardboard"></i> Virtual Tours</a></li>
+                <li><a href="tips.html" class="nav-link"><i class="fas fa-lightbulb"></i> Travel Tips</a></li>
+                <li><a href="chat.html" class="nav-link"><i class="fas fa-comments"></i> Community</a></li>
+                <li><a href="about.html" class="nav-link"><i class="fas fa-info-circle"></i> About</a></li>
+                <li class="active"><a href="profile.html" class="nav-link"><i class="fas fa-user"></i> Profile</a></li>
+            </ul>
+            <div class="sidebar-footer">
+                <button class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="content-header">
+                <h1>My Profile</h1>
+                <div class="header-actions">
+                    <button class="btn-secondary" onclick="exportData()">
+                        <i class="fas fa-download"></i> Export Data
+                    </button>
+                    <button class="btn-primary" onclick="toggleEditMode()">
+                        <i class="fas fa-edit"></i> Edit Profile
+                    </button>
+                </div>
+            </header>
+
+            <!-- Profile Overview -->
+            <section class="profile-overview">
+                <div class="profile-header">
+                    <div class="avatar-section">
+                        <div class="avatar-container">
+                            <img src="" alt="Profile Avatar" id="profileAvatar" onerror="this.src='https://via.placeholder.com/150/3498db/ffffff?text=CE'">
+                            <div class="avatar-overlay" onclick="document.getElementById('avatarUpload').click()">
+                                <i class="fas fa-camera"></i>
+                                <span>Change Photo</span>
+                            </div>
+                            <input type="file" id="avatarUpload" accept="image/*" style="display: none;" onchange="handleAvatarUpload(event)">
+                        </div>
+                        <div class="avatar-actions">
+                            <button class="btn-icon" onclick="document.getElementById('avatarUpload').click()">
+                                <i class="fas fa-camera"></i>
+                            </button>
+                            <button class="btn-icon" onclick="resetAvatar()">
+                                <i class="fas fa-redo"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-info">
+                        <h2 id="profileName">Loading...</h2>
+                        <p class="profile-bio" id="profileBio">Cultural heritage enthusiast exploring world monuments</p>
+                        <div class="profile-stats">
+                            <div class="stat">
+                                <span class="stat-number" id="sitesVisited">0</span>
+                                <span class="stat-label">Sites Visited</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number" id="favoritesCount">0</span>
+                                <span class="stat-label">Favorites</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number" id="countriesCount">0</span>
+                                <span class="stat-label">Countries</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number" id="memberSince">2023</span>
+                                <span class="stat-label">Member Since</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Profile Tabs -->
+            <section class="profile-tabs">
+                <div class="tabs-header">
+                    <button class="tab-btn active" data-tab="personal" onclick="switchTab('personal')">
+                        <i class="fas fa-user"></i> Personal Info
+                    </button>
+                    <button class="tab-btn" data-tab="favorites" onclick="switchTab('favorites')">
+                        <i class="fas fa-heart"></i> Favorites
+                    </button>
+                    <button class="tab-btn" data-tab="visit-list" onclick="switchTab('visit-list')">
+                        <i class="fas fa-map-marked-alt"></i> Visit List
+                    </button>
+                    <button class="tab-btn" data-tab="activity" onclick="switchTab('activity')">
+                        <i class="fas fa-chart-line"></i> Activity
+                    </button>
+                    <button class="tab-btn" data-tab="settings" onclick="switchTab('settings')">
+                        <i class="fas fa-cog"></i> Settings
+                    </button>
+                </div>
+
+                <!-- Personal Info Tab -->
+                <div class="tab-content active" id="personal-tab">
+                    <div class="tab-section">
+                        <h3>Personal Information</h3>
+                        <form class="profile-form" id="personalForm">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="firstName">First Name</label>
+                                    <input type="text" id="firstName" name="firstName" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="lastName">Last Name</label>
+                                    <input type="text" id="lastName" name="lastName" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="email">Email Address</label>
+                                    <input type="email" id="email" name="email" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="phone">Phone Number</label>
+                                    <input type="tel" id="phone" name="phone">
+                                </div>
+                                <div class="form-group full-width">
+                                    <label for="bio">Bio</label>
+                                    <textarea id="bio" name="bio" rows="4" maxlength="200" placeholder="Tell us about your interest in cultural heritage..."></textarea>
+                                    <div class="char-count"><span id="bioCharCount">0</span>/200</div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="country">Country</label>
+                                    <select id="country" name="country">
+                                        <option value="">Select Country</option>
+                                        <option value="usa">United States</option>
+                                        <option value="india">India</option>
+                                        <option value="france">France</option>
+                                        <option value="uk">United Kingdom</option>
+                                        <option value="japan">Japan</option>
+                                        <option value="australia">Australia</option>
+                                        <option value="canada">Canada</option>
+                                        <option value="germany">Germany</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="interests">Primary Interest</label>
+                                    <select id="interests" name="interests">
+                                        <option value="">Select Interest</option>
+                                        <option value="architecture">Architecture</option>
+                                        <option value="history">History</option>
+                                        <option value="archaeology">Archaeology</option>
+                                        <option value="photography">Photography</option>
+                                        <option value="travel">Travel</option>
+                                        <option value="research">Research</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <button type="button" class="btn-secondary" onclick="cancelEdit()">Cancel</button>
+                                <button type="submit" class="btn-primary">Save Changes</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="tab-section">
+                        <h3>Social Connections</h3>
+                        <div class="social-connections">
+                            <div class="social-item">
+                                <i class="fab fa-facebook"></i>
+                                <span>Facebook</span>
+                                <button class="btn-link">Connect</button>
+                            </div>
+                            <div class="social-item">
+                                <i class="fab fa-twitter"></i>
+                                <span>Twitter</span>
+                                <button class="btn-link">Connect</button>
+                            </div>
+                            <div class="social-item">
+                                <i class="fab fa-instagram"></i>
+                                <span>Instagram</span>
+                                <button class="btn-link">Connect</button>
+                            </div>
+                            <div class="social-item">
+                                <i class="fab fa-linkedin"></i>
+                                <span>LinkedIn</span>
+                                <button class="btn-link">Connect</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Favorites Tab -->
+                <div class="tab-content" id="favorites-tab">
+                    <div class="tab-header">
+                        <h3>My Favorite Heritage Sites</h3>
+                        <div class="tab-actions">
+                            <button class="btn-secondary" onclick="clearFavorites()">
+                                <i class="fas fa-trash"></i> Clear All
+                            </button>
+                        </div>
+                    </div>
+                    <div class="favorites-grid" id="favoritesGrid">
+                        <!-- Favorites will be populated by JavaScript -->
+                    </div>
+                    <div class="empty-state" id="favoritesEmpty" style="display: none;">
+                        <i class="fas fa-heart"></i>
+                        <h4>No favorites yet</h4>
+                        <p>Start exploring heritage sites and add them to your favorites!</p>
+                        <button class="btn-primary" onclick="window.location.href='heritage-sites.html'">
+                            Explore Sites
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Visit List Tab -->
+                <div class="tab-content" id="visit-list-tab">
+                    <div class="tab-header">
+                        <h3>My Visit List</h3>
+                        <div class="tab-actions">
+                            <button class="btn-secondary" onclick="clearVisitList()">
+                                <i class="fas fa-trash"></i> Clear All
+                            </button>
+                        </div>
+                    </div>
+                    <div class="visit-list" id="visitListContainer">
+                        <!-- Visit list will be populated by JavaScript -->
+                    </div>
+                    <div class="empty-state" id="visitListEmpty" style="display: none;">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <h4>No sites in visit list</h4>
+                        <p>Add heritage sites to your visit list to plan your future travels!</p>
+                        <button class="btn-primary" onclick="window.location.href='heritage-sites.html'">
+                            Explore Sites
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Activity Tab -->
+                <div class="tab-content" id="activity-tab">
+                    <div class="tab-header">
+                        <h3>My Activity</h3>
+                        <div class="time-filter">
+                            <select id="activityFilter" onchange="filterActivity()">
+                                <option value="all">All Time</option>
+                                <option value="month">This Month</option>
+                                <option value="week">This Week</option>
+                                <option value="today">Today</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="activity-stats">
+                        <div class="stat-card">
+                            <i class="fas fa-eye"></i>
+                            <div class="stat-info">
+                                <h4 id="sitesViewed">0</h4>
+                                <p>Sites Viewed</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-heart"></i>
+                            <div class="stat-info">
+                                <h4 id="sitesFavorited">0</h4>
+                                <p>Sites Favorited</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-comments"></i>
+                            <div class="stat-info">
+                                <h4 id="commentsMade">0</h4>
+                                <p>Comments Made</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-share"></i>
+                            <div class="stat-info">
+                                <h4 id="sitesShared">0</h4>
+                                <p>Sites Shared</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="activity-timeline" id="activityTimeline">
+                        <!-- Activity timeline will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Settings Tab -->
+                <div class="tab-content" id="settings-tab">
+                    <div class="tab-section">
+                        <h3>Account Settings</h3>
+                        <form class="settings-form" id="settingsForm">
+                            <div class="setting-group">
+                                <label>Email Notifications</label>
+                                <div class="toggle-switch">
+                                    <input type="checkbox" id="emailNotifications" checked>
+                                    <span class="slider"></span>
+                                </div>
+                            </div>
+                            <div class="setting-group">
+                                <label>Push Notifications</label>
+                                <div class="toggle-switch">
+                                    <input type="checkbox" id="pushNotifications" checked>
+                                    <span class="slider"></span>
+                                </div>
+                            </div>
+                            <div class="setting-group">
+                                <label>Newsletter Subscription</label>
+                                <div class="toggle-switch">
+                                    <input type="checkbox" id="newsletter" checked>
+                                    <span class="slider"></span>
+                                </div>
+                            </div>
+                            <div class="setting-group">
+                                <label>Public Profile</label>
+                                <div class="toggle-switch">
+                                    <input type="checkbox" id="publicProfile">
+                                    <span class="slider"></span>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="tab-section">
+                        <h3>Privacy & Security</h3>
+                        <div class="security-actions">
+                            <button class="btn-secondary" onclick="changePassword()">
+                                <i class="fas fa-key"></i> Change Password
+                            </button>
+                            <button class="btn-secondary" onclick="enable2FA()">
+                                <i class="fas fa-shield-alt"></i> Two-Factor Authentication
+                            </button>
+                            <button class="btn-secondary" onclick="downloadData()">
+                                <i class="fas fa-download"></i> Download My Data
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="tab-section danger-zone">
+                        <h3>Danger Zone</h3>
+                        <div class="danger-actions">
+                            <button class="btn-danger" onclick="deactivateAccount()">
+                                <i class="fas fa-user-slash"></i> Deactivate Account
+                            </button>
+                            <button class="btn-danger" onclick="deleteAccount()">
+                                <i class="fas fa-trash"></i> Delete Account
+                            </button>
+                        </div>
+                        <p class="warning-text">These actions are irreversible. Please proceed with caution.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Change Password Modal -->
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Change Password</h3>
+                <button class="close-modal" onclick="closeModal('passwordModal')">&times;</button>
+            </div>
+            <form class="password-form" id="passwordForm">
+                <div class="form-group">
+                    <label for="currentPassword">Current Password</label>
+                    <input type="password" id="currentPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="newPassword">New Password</label>
+                    <input type="password" id="newPassword" required>
+                    <div class="password-strength" id="passwordStrength">
+                        <div class="strength-bar"></div>
+                        <span class="strength-text">Weak</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm New Password</label>
+                    <input type="password" id="confirmPassword" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closeModal('passwordModal')">Cancel</button>
+                    <button type="submit" class="btn-primary">Update Password</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="../js/profile.js"></script>
+</body>
+</html>

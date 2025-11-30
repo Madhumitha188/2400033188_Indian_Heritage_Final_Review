@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Chat - Cultural Enthusiast</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/chat.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-monument"></i> Cultural Enthusiast</h2>
+                <p>Explore World Heritage</p>
+            </div>
+            <ul class="sidebar-nav">
+                <li><a href="home.html" class="nav-link"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="heritage-sites.html" class="nav-link"><i class="fas fa-landmark"></i> Heritage Sites</a></li>
+                <li><a href="virtual-tours.html" class="nav-link"><i class="fas fa-vr-cardboard"></i> Virtual Tours</a></li>
+                <li><a href="tips.html" class="nav-link"><i class="fas fa-lightbulb"></i> Travel Tips</a></li>
+                <li class="active"><a href="chat.html" class="nav-link"><i class="fas fa-comments"></i> Community</a></li>
+                <li><a href="about.html" class="nav-link"><i class="fas fa-info-circle"></i> About</a></li>
+                <li><a href="profile.html" class="nav-link"><i class="fas fa-user"></i> Profile</a></li>
+            </ul>
+            <div class="sidebar-footer">
+                <button class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="content-header">
+                <h1>Community Discussions</h1>
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <span id="username">Welcome, Explorer!</span>
+                </div>
+            </header>
+
+            <!-- Chat Layout -->
+            <div class="chat-container">
+                <!-- Sidebar with Channels and Users -->
+                <aside class="chat-sidebar">
+                    <div class="sidebar-section">
+                        <h3>Channels <button class="add-btn" onclick="createChannel()"><i class="fas fa-plus"></i></button></h3>
+                        <ul class="channel-list" id="channelList">
+                            <li class="active" data-channel="general">
+                                <i class="fas fa-hashtag"></i>
+                                <span>general</span>
+                                <span class="member-count">128</span>
+                            </li>
+                            <li data-channel="travel-tips">
+                                <i class="fas fa-hashtag"></i>
+                                <span>travel-tips</span>
+                                <span class="member-count">89</span>
+                            </li>
+                            <li data-channel="photo-sharing">
+                                <i class="fas fa-hashtag"></i>
+                                <span>photo-sharing</span>
+                                <span class="member-count">156</span>
+                            </li>
+                            <li data-channel="unesco-news">
+                                <i class="fas fa-hashtag"></i>
+                                <span>unesco-news</span>
+                                <span class="member-count">74</span>
+                            </li>
+                            <li data-channel="heritage-preservation">
+                                <i class="fas fa-hashtag"></i>
+                                <span>heritage-preservation</span>
+                                <span class="member-count">63</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="sidebar-section">
+                        <h3>Online Members <span class="online-count" id="onlineCount">0</span></h3>
+                        <ul class="member-list" id="memberList">
+                            <!-- Members will be populated by JavaScript -->
+                        </ul>
+                    </div>
+
+                    <div class="sidebar-section">
+                        <h3>Recent Activities</h3>
+                        <div class="activity-feed">
+                            <div class="activity-item">
+                                <i class="fas fa-image activity-icon"></i>
+                                <div>
+                                    <p><strong>Maria R.</strong> shared photos</p>
+                                    <small>10 minutes ago</small>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <i class="fas fa-comment activity-icon"></i>
+                                <div>
+                                    <p><strong>John D.</strong> started a discussion</p>
+                                    <small>25 minutes ago</small>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <i class="fas fa-landmark activity-icon"></i>
+                                <div>
+                                    <p><strong>Sarah Chen</strong> added a new site</p>
+                                    <small>1 hour ago</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Main Chat Area -->
+                <section class="chat-main">
+                    <!-- Chat Header -->
+                    <div class="chat-header">
+                        <div class="channel-info">
+                            <i class="fas fa-hashtag"></i>
+                            <h2 id="currentChannel">general</h2>
+                            <span class="channel-topic" id="channelTopic">General discussions about cultural heritage</span>
+                        </div>
+                        <div class="chat-actions">
+                            <button class="action-btn" title="Search Messages">
+                                <i class="fas fa-search"></i>
+                            </button>
+                            <button class="action-btn" title="Channel Info">
+                                <i class="fas fa-info-circle"></i>
+                            </button>
+                            <button class="action-btn" title="Notifications">
+                                <i class="fas fa-bell"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Messages Container -->
+                    <div class="messages-container" id="messagesContainer">
+                        <!-- Messages will be populated by JavaScript -->
+                    </div>
+
+                    <!-- Message Input -->
+                    <div class="message-input-container">
+                        <div class="input-actions">
+                            <button class="input-btn" title="Add Emoji"><i class="far fa-smile"></i></button>
+                            <button class="input-btn" title="Upload Image"><i class="fas fa-image"></i></button>
+                            <button class="input-btn" title="Attach File"><i class="fas fa-paperclip"></i></button>
+                        </div>
+                        <div class="message-input-wrapper">
+                            <input type="text" id="messageInput" placeholder="Message #general" maxlength="1000">
+                            <button id="sendMessage" class="send-btn">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Create Channel Modal -->
+            <div id="createChannelModal" class="modal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3>Create New Channel</h3>
+                        <button class="close-modal" onclick="closeModal('createChannelModal')">&times;</button>
+                    </div>
+                    <form id="createChannelForm">
+                        <div class="form-group">
+                            <label for="channelName">Channel Name</label>
+                            <input type="text" id="channelName" placeholder="e.g., archaeology-discussions" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="channelTopic">Channel Topic (optional)</label>
+                            <input type="text" id="channelTopicInput" placeholder="What's this channel about?">
+                        </div>
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="isPrivate">
+                                Make private (only invited members can join)
+                            </label>
+                        </div>
+                        <div class="modal-actions">
+                            <button type="button" class="btn-secondary" onclick="closeModal('createChannelModal')">Cancel</button>
+                            <button type="submit" class="btn-primary">Create Channel</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/chat.js"></script>
+</body>
+</html>

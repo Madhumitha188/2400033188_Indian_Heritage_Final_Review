@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discussions - Admin</title>
+    <link rel="stylesheet" href="../css/discussions.css">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div class="admin-container">
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h2>Admin Panel</h2>
+                <p>Discussions Management</p>
+            </div>
+            <ul class="sidebar-nav">
+                <li><a href="home.html" class="nav-link">Dashboard</a></li>
+                <li><a href="answers.html" class="nav-link">Answers Inbox</a></li>
+                <li><a href="sites.html" class="nav-link">Heritage Sites</a></li>
+                <li><a href="users.html" class="nav-link">User Management</a></li>
+                <li><a href="discussions.html" class="nav-link active">Discussions</a></li>
+                <li><a href="health.html" class="nav-link">System Health</a></li>
+                <li><a href="profile.html" class="nav-link">Profile</a></li>
+            </ul>
+            <div class="sidebar-footer">
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <header class="content-header">
+                <h1>Discussions Management</h1>
+                <div class="header-actions">
+                    <div class="filter-group">
+                        <select id="statusFilter" onchange="filterDiscussions()">
+                            <option value="all">All Discussions</option>
+                            <option value="pending">Pending Approval</option>
+                            <option value="approved">Approved</option>
+                            <option value="reported">Reported</option>
+                            <option value="archived">Archived</option>
+                        </select>
+                        <select id="typeFilter" onchange="filterDiscussions()">
+                            <option value="all">All Types</option>
+                            <option value="question">Questions</option>
+                            <option value="discussion">Discussions</option>
+                            <option value="tip">Tips</option>
+                        </select>
+                        <input type="text" id="searchDiscussions" placeholder="Search discussions..." onkeyup="searchDiscussions()">
+                    </div>
+                </div>
+            </header>
+
+            <div class="discussions-container">
+                <div class="discussions-stats">
+                    <div class="stat-item">
+                        <span class="stat-number" id="totalDiscussions">0</span>
+                        <span class="stat-label">Total Discussions</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="pendingDiscussions">0</span>
+                        <span class="stat-label">Pending Approval</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="reportedDiscussions">0</span>
+                        <span class="stat-label">Reported Content</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="activeDiscussions">0</span>
+                        <span class="stat-label">Active Today</span>
+                    </div>
+                </div>
+
+                <div class="discussions-list" id="discussionsList">
+                    <!-- Discussions will be loaded here -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/discussions.js"></script>
+</body>
+</html>
